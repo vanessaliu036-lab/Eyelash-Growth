@@ -28,9 +28,9 @@ UNIT_PRICE_USD = 40
 MAX_QTY = 99
 
 # method: "aba" (QR + Telegram) or "card" (NewebPay). free_from: bottles needed
-# for free shipping (None = never free). Shipping is charged once per order.
+# for free shipping (None = flat fee; Cambodia is flat 0, so always free). Shipping is charged once per order.
 COUNTRIES = {
-    "KH": {"name": "Cambodia", "method": "aba", "fee": 6, "free_from": 2},
+    "KH": {"name": "Cambodia", "method": "aba", "fee": 0, "free_from": None},
     "MY": {"name": "Malaysia", "method": "card", "fee": 6, "free_from": 2},
     "SG": {"name": "Singapore", "method": "card", "fee": 6, "free_from": 2},
     "VN": {"name": "Vietnam", "method": "card", "fee": 6, "free_from": 2},

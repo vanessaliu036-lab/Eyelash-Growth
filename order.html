@@ -698,13 +698,13 @@
             </div>
             <div class="summary-row">
               <span>Delivery fee</span>
-              <strong id="shipping">$3.00</strong>
+              <strong id="shipping">FREE</strong>
             </div>
           </div>
 
           <div class="total">
             <span>Total</span>
-            <strong id="total">$43.00</strong>
+            <strong id="total">$40.00</strong>
           </div>
 
           <div id="panelAba">
@@ -764,7 +764,7 @@
     // method: "aba" = QR + Telegram, "card" = NewebPay credit card.
     // Shipping is charged once per order. freeFrom = bottles needed for free shipping.
     const COUNTRIES = {
-      KH:    { name: "Cambodia",      method: "aba",  fee: 6,  freeFrom: 2 },
+      KH:    { name: "Cambodia",      method: "aba",  fee: 0,  freeFrom: null },
       MY:    { name: "Malaysia",      method: "card", fee: 6,  freeFrom: 2 },
       SG:    { name: "Singapore",     method: "card", fee: 6,  freeFrom: 2 },
       VN:    { name: "Vietnam",       method: "card", fee: 6,  freeFrom: 2 },
@@ -800,7 +800,12 @@
       const grid = $("shipGrid");
       $("shipTitle").textContent = countryEl.value === "OTHER" ? "International Delivery (Taiwan Post)"
         : (countryEl.value === "KH" ? "Cambodia Delivery" : `${c.name} Delivery (Taiwan Post)`);
-      if (c.freeFrom === null) {
+      if (c.fee === 0) {
+        grid.style.gridTemplateColumns = "1fr";
+        grid.innerHTML = `
+          <div class="shipping-item free"><span class="shipping-icon">🎀</span>
+            <div><strong>FREE delivery</strong>From 1 bottle</div></div>`;
+      } else if (c.freeFrom === null) {
         grid.style.gridTemplateColumns = "1fr";
         grid.innerHTML = `
           <div class="shipping-item"><span class="shipping-icon">📦</span>
