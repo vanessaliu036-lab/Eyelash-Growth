@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Italiana&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root{
@@ -28,6 +28,7 @@
     }
 
     *{box-sizing:border-box}
+    [hidden]{display:none !important}
 
     body{
       margin:0;
@@ -545,6 +546,23 @@
     .banner.ok{background:#f1f8f1;border:1px solid #cfe5cf;color:#2f6b2f}
     .banner.fail{background:#fff1f0;border:1px solid #ffd3cf;color:var(--danger)}
 
+    .step-head{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+    .step-head .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-dark);color:#fff;font-size:14px;font-weight:700}
+    .step-head h2,.payment-card .step-head h2{margin:0;font-family:"DM Sans",sans-serif;font-size:18px;font-weight:700;letter-spacing:0;line-height:1.3}
+    .step + .step{margin-top:30px;padding-top:28px;border-top:1px solid #d9c9b2}
+    .step .product-row{margin:0 0 14px}
+    .payment-card .step + .step{margin-top:22px;padding-top:22px;border-top-color:var(--line)}
+    .form-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .form-top .back-link{margin:0}
+    .lang{display:flex;border:1px solid #cdb99f;border-radius:999px;overflow:hidden;background:#fff}
+    .lang button{border:0;background:none;min-height:40px;padding:0 15px;font-size:13px;font-weight:600;color:var(--accent-dark);cursor:pointer}
+    .lang button[aria-pressed="true"]{background:var(--accent-dark);color:#fff}
+    .lang button[lang="km"]{letter-spacing:0;font-family:"Noto Sans Khmer",sans-serif}
+    html[lang="km"] body,html[lang="km"] h1,html[lang="km"] .step-head h2,html[lang="km"] .qr-title{font-family:"DM Sans","Noto Sans Khmer",sans-serif;letter-spacing:0}
+    html[lang="km"] h1{font-size:clamp(32px,4.4vw,46px);line-height:1.5}
+    html[lang="km"] .eyebrow,html[lang="km"] .back-link,html[lang="km"] .fine-print,html[lang="km"] .tg-btn,html[lang="km"] .warning strong{letter-spacing:0;text-transform:none}
+    html[lang="km"] .form-card,html[lang="km"] .payment-card{line-height:1.7}
+
     @media(max-width:820px){
       .layout{grid-template-columns:1fr}
       .payment-card{position:static}
@@ -591,72 +609,23 @@
 
       <section class="layout">
         <div class="card form-card">
-          <a href="index.html" class="back-link">← Back to story</a>
-          <p class="eyebrow">Simple Checkout</p>
-          <h1>Complete Your Order</h1>
+          <div class="form-top">
+            <a href="index.html" class="back-link" data-i="back">← Back to story</a>
+            <div class="lang" role="group" aria-label="Language">
+              <button type="button" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" data-lang="km" lang="km" aria-pressed="false">ខ្មែរ</button>
+            </div>
+          </div>
+          <p class="eyebrow" data-i="eyebrow">Simple Checkout</p>
+          <h1 data-i="h1">Complete Your Order</h1>
           <div class="banner" id="banner" hidden></div>
           <p class="intro" id="introText">
-            Enter your delivery details, choose your quantity, then complete your payment.
+            Follow the 4 steps below.
           </p>
 
           <form id="orderForm" novalidate>
-            <div class="field-grid">
-              <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
-                <label for="website">Website</label>
-                <input id="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <div>
-                <label for="name">Full Name <span class="required">*</span></label>
-                <input id="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
-                <p class="field-error" id="err-name" hidden></p>
-              </div>
-
-              <div>
-                <label for="phone">Phone Number <span class="required">*</span></label>
-                <input id="phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" required>
-                <p class="field-error" id="err-phone" hidden></p>
-              </div>
-
-              <div>
-                <label for="country">Country <span class="required">*</span></label>
-                <select id="country">
-                  <option value="KH" selected>Cambodia</option>
-                  <option value="MY">Malaysia</option>
-                  <option value="SG">Singapore</option>
-                  <option value="VN">Vietnam</option>
-                  <option value="ID">Indonesia</option>
-                  <option value="OTHER">Other country</option>
-                </select>
-              </div>
-
-              <div id="otherCountryWrap" hidden>
-                <label for="otherCountry">Your Country <span class="required">*</span></label>
-                <input id="otherCountry" type="text" placeholder="Enter your country" autocomplete="country-name">
-                <p class="field-error" id="err-otherCountry" hidden></p>
-                <p class="field-note">Delivery is by Taiwan Post. Whether we can deliver to your country is subject to Taiwan Post.</p>
-              </div>
-
-              <div>
-                <label for="address">Delivery Address <span class="required">*</span></label>
-                <textarea id="address" placeholder="Enter your delivery address" required></textarea>
-                <p class="field-error" id="err-address" hidden></p>
-                <p class="field-note" id="addressNote">Please include street, area and city.</p>
-              </div>
-
-              <div id="postalWrap" hidden>
-                <label for="postal">Postal Code <span class="required">*</span></label>
-                <input id="postal" type="text" placeholder="Enter your postal code" autocomplete="postal-code">
-                <p class="field-error" id="err-postal" hidden></p>
-              </div>
-
-              <div id="account4Wrap">
-                <label for="account4">Bank Account — Last 4 Digits <span class="required">*</span></label>
-                <input id="account4" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 1234" required>
-                <p class="field-error" id="err-account4" hidden></p>
-                <p class="field-note">Used to verify your transfer. Please enter the last 4 digits of the bank account you paid from.</p>
-              </div>
-            </div>
-
+            <section class="step">
+            <div class="step-head"><span class="n">1</span><h2 data-i="s1">Choose your bottles and country</h2></div>
             <div class="product-row">
               <div class="product-image">
                 <img src="img/product/product.jpg" alt="LA SHAUNNIE Lash Serum"
@@ -668,7 +637,7 @@
 
               <div>
                 <p class="product-name">LA SHAUNNIE Lash Serum</p>
-                <div class="product-price">$40.00 per bottle</div>
+                <div class="product-price" data-i="per">$40.00 per bottle</div>
               </div>
 
               <div class="qty" aria-label="Quantity selector">
@@ -678,6 +647,26 @@
               </div>
             </div>
 
+            <div class="field-grid">
+              <div>
+                <label for="country"><span data-i="country">Country</span> <span class="required">*</span></label>
+                <select id="country">
+                  <option value="KH" selected>Cambodia</option>
+                  <option value="MY">Malaysia</option>
+                  <option value="SG">Singapore</option>
+                  <option value="VN">Vietnam</option>
+                  <option value="ID">Indonesia</option>
+                  <option value="OTHER">Other country</option>
+                </select>
+              </div>
+
+              <div id="otherCountryWrap" hidden>
+                <label for="otherCountry"><span data-i="oc">Your Country</span> <span class="required">*</span></label>
+                <input id="otherCountry" data-ip="ocP" type="text" placeholder="Enter your country" autocomplete="country-name">
+                <p class="field-error" id="err-otherCountry" hidden></p>
+                <p class="field-note" data-i="ocn">Delivery is by Taiwan Post. Whether we can deliver to your country is subject to Taiwan Post.</p>
+              </div>
+            </div>
             <div class="shipping-note">
               <div class="shipping-title">
                 <span>🚚</span>
@@ -685,51 +674,79 @@
               </div>
               <div class="shipping-grid" id="shipGrid"></div>
             </div>
+            </section>
+
+            <section class="step">
+            <div class="step-head"><span class="n">2</span><h2 data-i="s2">Enter your delivery details</h2></div>
+            <div class="field-grid">
+              <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div>
+                <label for="name"><span data-i="name">Full Name</span> <span class="required">*</span></label>
+                <input id="name" data-ip="nameP" type="text" placeholder="Enter your full name" autocomplete="name" required>
+                <p class="field-error" id="err-name" hidden></p>
+              </div>
+
+              <div>
+                <label for="phone"><span data-i="phone">Phone Number</span> <span class="required">*</span></label>
+                <input id="phone" data-ip="phoneP" type="tel" placeholder="Enter your phone number" autocomplete="tel" required>
+                <p class="field-error" id="err-phone" hidden></p>
+              </div>
+
+              <div>
+                <label for="address"><span data-i="addr">Delivery Address</span> <span class="required">*</span></label>
+                <textarea id="address" placeholder="Enter your delivery address" required></textarea>
+                <p class="field-error" id="err-address" hidden></p>
+                <p class="field-note" id="addressNote">Please include street, area and city.</p>
+              </div>
+
+              <div id="postalWrap" hidden>
+                <label for="postal"><span data-i="postal">Postal Code</span> <span class="required">*</span></label>
+                <input id="postal" data-ip="postalP" type="text" placeholder="Enter your postal code" autocomplete="postal-code">
+                <p class="field-error" id="err-postal" hidden></p>
+              </div>
+
+            </div>
+
+            </section>
           </form>
         </div>
 
         <aside class="card payment-card">
-          <h2>Payment</h2>
+          <section class="step">
+          <div class="step-head"><span class="n">3</span><h2 id="payTitle">Pay with ABA</h2></div>
 
           <div class="summary">
             <div class="summary-row">
-              <span>Product subtotal</span>
+              <span data-i="sub">Product subtotal</span>
               <strong id="subtotal">$40.00</strong>
             </div>
             <div class="summary-row">
-              <span>Delivery fee</span>
+              <span data-i="fee">Delivery fee</span>
               <strong id="shipping">FREE</strong>
             </div>
           </div>
 
           <div class="total">
-            <span>Total</span>
+            <span data-i="tot">Total</span>
             <strong id="total">$40.00</strong>
           </div>
 
           <div id="panelAba">
-          <div class="qr-wrap">
+            <div class="qr-wrap">
               <div class="qr">
-                <img src="img/qr-payment.png" alt="Payment QR Code"
-                     onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-                <div class="qr-fallback" style="display:none">
-                  Add your payment QR code here.<br>
-                  File name: <b>qr-payment.png</b>
-                </div>
+                <img src="img/qr-payment.png" alt="Payment QR Code">
               </div>
-              <p class="qr-title">Scan to Pay</p>
-              <p class="qr-sub">Use your banking app to complete payment.</p>
+              <p class="qr-title" id="qrTitle" data-i="scan">Scan to Pay</p>
+              <p class="qr-sub" data-i="qrSub">Use your banking app to complete payment.</p>
             </div>
-  
+
             <div class="warning">
-              <strong>⚠️ IMPORTANT</strong>
-              Orders will NOT be processed or shipped until payment has been verified.
+              <strong data-i="imp">⚠️ IMPORTANT</strong>
+              <span data-i="warn">Orders will NOT be processed or shipped until payment has been verified.</span>
             </div>
-  
-            <button class="tg-btn" id="telegramButton" type="button">
-              I've Paid · Contact Customer Service
-            </button>
-  
           </div>
 
           <div id="panelCard" hidden>
@@ -746,6 +763,20 @@
 
             <button class="tg-btn" id="cardButton" type="button">Pay by Credit Card</button>
           </div>
+
+          </section>
+
+          <section class="step" id="stepSend">
+            <div class="step-head"><span class="n">4</span><h2 data-i="s4">Send us your order</h2></div>
+              <div id="account4Wrap">
+                <label for="account4"><span data-i="l4">Bank Account — Last 4 Digits</span> <span class="required">*</span></label>
+                <input id="account4" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 1234" required>
+                <p class="field-error" id="err-account4" hidden></p>
+                <p class="field-note" data-i="l4n">Used to verify your transfer. Please enter the last 4 digits of the bank account you paid from.</p>
+              </div>
+            <button class="tg-btn" id="telegramButton" type="button" style="margin-top:16px" data-i="paid">I've Paid · Contact Customer Service</button>
+            <p class="field-note" data-i="tgnote">This opens Telegram with your order filled in. Press Send there to finish.</p>
+          </section>
 
           <p class="status" id="status"></p>
 
@@ -772,6 +803,30 @@
       OTHER: { name: "Other country", method: "card", fee: 10, freeFrom: null }
     };
 
+    // Khmer text. English lives in the HTML / the second argument of t().
+    const KM = {
+      back:"← ត្រឡប់ទៅទំព័រដើម", eyebrow:"ការបញ្ជាទិញងាយស្រួល", h1:"បំពេញការបញ្ជាទិញ",
+      intro4:"សូមអនុវត្តតាម ៤ ជំហានខាងក្រោម។", intro3:"សូមអនុវត្តតាម ៣ ជំហានខាងក្រោម។",
+      s1:"ជ្រើសរើសចំនួនដប និងប្រទេស", s2:"បំពេញព័ត៌មានដឹកជញ្ជូន", s3:"បង់ប្រាក់តាម ABA", s3c:"បង់ប្រាក់តាមកាតឥណទាន", s4:"ផ្ញើការបញ្ជាទិញមកយើង",
+      name:"ឈ្មោះពេញ", nameP:"បញ្ចូលឈ្មោះពេញរបស់អ្នក", phone:"លេខទូរស័ព្ទ", phoneP:"បញ្ចូលលេខទូរស័ព្ទរបស់អ្នក",
+      country:"ប្រទេស", oc:"ប្រទេសរបស់អ្នក", ocP:"បញ្ចូលឈ្មោះប្រទេស", ocn:"ដឹកជញ្ជូនតាមប្រៃសណីយ៍តៃវ៉ាន់។ ការដឹកទៅប្រទេសរបស់អ្នកអាស្រ័យលើប្រៃសណីយ៍តៃវ៉ាន់។",
+      addr:"អាសយដ្ឋានដឹកជញ្ជូន", addrP:"បញ្ចូលអាសយដ្ឋានរបស់អ្នក", addrKH:"សូមបញ្ជាក់ផ្លូវ សង្កាត់/ឃុំ និងរាជធានី/ខេត្ត។", addrX:"សូមបញ្ជាក់ផ្លូវ តំបន់ ទីក្រុង និងរដ្ឋ/ខេត្ត។",
+      postal:"លេខកូដប្រៃសណីយ៍", postalP:"បញ្ចូលលេខកូដប្រៃសណីយ៍",
+      l4:"លេខគណនីធនាគារ ៤ ខ្ទង់ចុងក្រោយ", l4n:"ប្រើសម្រាប់ផ្ទៀងផ្ទាត់ការបង់ប្រាក់។ សូមបញ្ចូលលេខ ៤ ខ្ទង់ចុងក្រោយនៃគណនីដែលអ្នកបានប្រើបង់ប្រាក់។",
+      per:"$40.00 ក្នុងមួយដប", sub:"តម្លៃផលិតផល", fee:"ថ្លៃដឹកជញ្ជូន", tot:"សរុប", free:"ឥតគិតថ្លៃ",
+      shipKH:"ការដឹកជញ្ជូនក្នុងប្រទេសកម្ពុជា", shipX:"ការដឹកជញ្ជូនអន្តរជាតិ (ប្រៃសណីយ៍តៃវ៉ាន់)",
+      freeT:"ដឹកជញ្ជូនឥតគិតថ្លៃ", freeD:"ចាប់ពី ១ ដប", daysT:"ប្រហែល ២ ថ្ងៃ", daysD:"គិតចាប់ពីពេលបញ្ជាក់ការបង់ប្រាក់",
+      flatT:"ថ្លៃដឹកជញ្ជូន $10", flatD:"គិតតែម្តងក្នុងមួយការបញ្ជាទិញ", oneT:"១ ដប", oneD:"ថ្លៃដឹកជញ្ជូន $6 ក្នុងមួយការបញ្ជាទិញ", twoT:"ចាប់ពី ២ ដប · ដឹកឥតគិតថ្លៃ", twoD:"មិនគិតថ្លៃដឹកជញ្ជូន",
+      scan:"ស្កេនដើម្បីបង់ប្រាក់", qrSub:"ប្រើកម្មវិធីធនាគាររបស់អ្នកដើម្បីបង់ប្រាក់។", imp:"⚠️ សំខាន់", warn:"យើងនឹងរៀបចំ និងដឹកជញ្ជូន បន្ទាប់ពីបានផ្ទៀងផ្ទាត់ការបង់ប្រាក់ប៉ុណ្ណោះ។",
+      paid:"ខ្ញុំបានបង់ប្រាក់ហើយ · ផ្ញើការបញ្ជាទិញ", tgnote:"ប៊ូតុងនេះបើក Telegram ដែលមានព័ត៌មានបញ្ជាទិញរួចជាស្រេច។ សូមចុចផ្ញើនៅទីនោះដើម្បីបញ្ចប់។",
+      eName:"សូមបញ្ចូលឈ្មោះពេញរបស់អ្នក។", ePhone:"សូមបញ្ចូលលេខទូរស័ព្ទរបស់អ្នក។", eAddr:"សូមបញ្ចូលអាសយដ្ឋានដឹកជញ្ជូន។", eL4:"សូមបញ្ចូលលេខ ៤ ខ្ទង់ចុងក្រោយនៃគណនីធនាគារ។", ePostal:"សូមបញ្ចូលលេខកូដប្រៃសណីយ៍។", eOc:"សូមបញ្ចូលប្រទេសរបស់អ្នក។",
+      KH:"កម្ពុជា", MY:"ម៉ាឡេស៊ី", SG:"សិង្ហបុរី", VN:"វៀតណាម", ID:"ឥណ្ឌូនេស៊ី", OTHER:"ប្រទេសផ្សេងទៀត"
+    };
+    let lang = new URLSearchParams(location.search).get("lang");
+    if (!lang) { try { lang = localStorage.getItem("ls-lang"); } catch (e) {} }
+    if (lang !== "km") lang = "en";
+    function t(key, en){ return lang === "km" && KM[key] ? KM[key] : en; }
+
     let quantity = 1;
     let quote = null;          // { rate, ts, sig } from /api/rate
     let quoteError = false;
@@ -795,29 +850,41 @@
     function totalUsd(){ return UNIT_PRICE * quantity + shippingFee(); }
     function twdAmount(){ return quote ? Math.ceil(totalUsd() * quote.rate) : null; }
 
+    function shipItem(icon, title, text, free){
+      return `<div class="shipping-item${free ? " free" : ""}"><span class="shipping-icon">${icon}</span>
+            <div><strong>${title}</strong>${text}</div></div>`;
+    }
+
     function renderShippingNote(){
-      const c = cfg();
+      const c = cfg(), code = countryEl.value;
       const grid = $("shipGrid");
-      $("shipTitle").textContent = countryEl.value === "OTHER" ? "International Delivery (Taiwan Post)"
-        : (countryEl.value === "KH" ? "Cambodia Delivery" : `${c.name} Delivery (Taiwan Post)`);
-      if (c.fee === 0) {
-        grid.style.gridTemplateColumns = "1fr";
-        grid.innerHTML = `
-          <div class="shipping-item free"><span class="shipping-icon">🎀</span>
-            <div><strong>FREE delivery</strong>From 1 bottle</div></div>`;
+      $("shipTitle").textContent = code === "KH" ? t("shipKH", "Cambodia Delivery")
+        : t("shipX", code === "OTHER" ? "International Delivery (Taiwan Post)" : `${c.name} Delivery (Taiwan Post)`);
+      grid.style.gridTemplateColumns = code === "OTHER" ? "1fr" : "";
+      if (code === "KH") {
+        grid.innerHTML = shipItem("🎀", t("freeT", "FREE delivery"), t("freeD", "From 1 bottle"), true)
+          + shipItem("🕒", t("daysT", "About 2 days"), t("daysD", "Counted after payment is confirmed"));
       } else if (c.freeFrom === null) {
-        grid.style.gridTemplateColumns = "1fr";
-        grid.innerHTML = `
-          <div class="shipping-item"><span class="shipping-icon">📦</span>
-            <div><strong>$${c.fee} flat delivery fee</strong>Charged once per order, any quantity</div></div>`;
+        grid.innerHTML = shipItem("📦", t("flatT", `$${c.fee} flat delivery fee`), t("flatD", "Charged once per order, any quantity"));
       } else {
-        grid.style.gridTemplateColumns = "";
-        grid.innerHTML = `
-          <div class="shipping-item"><span class="shipping-icon">📦</span>
-            <div><strong>1 Bottle</strong>$${c.fee} delivery fee (once per order)</div></div>
-          <div class="shipping-item free"><span class="shipping-icon">🎀</span>
-            <div><strong>${c.freeFrom}+ Bottles · FREE Shipping</strong>No delivery fee</div></div>`;
+        grid.innerHTML = shipItem("📦", t("oneT", "1 Bottle"), t("oneD", `$${c.fee} delivery fee (once per order)`))
+          + shipItem("🎀", t("twoT", `${c.freeFrom}+ Bottles · FREE Shipping`), t("twoD", "No delivery fee"), true);
       }
+    }
+
+    function applyLang(){
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i]").forEach((el) => {
+        if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+        el.textContent = t(el.dataset.i, el.dataset.en);
+      });
+      document.querySelectorAll("[data-ip]").forEach((el) => {
+        if (el.dataset.en === undefined) el.dataset.en = el.placeholder;
+        el.placeholder = t(el.dataset.ip, el.dataset.en);
+      });
+      for (const o of countryEl.options) o.textContent = t(o.value, COUNTRIES[o.value].name);
+      document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+      renderCountry();
     }
 
     function renderCountry(){
@@ -825,14 +892,16 @@
       const isCard = cfg().method === "card";
       $("otherCountryWrap").hidden = code !== "OTHER";
       $("postalWrap").hidden = code === "KH";
-      $("account4Wrap").hidden = isCard;
+      $("stepSend").hidden = isCard;
+      $("payTitle").textContent = isCard ? t("s3c", "Pay by credit card") : t("s3", "Pay with ABA");
+      $("introText").textContent = isCard ? t("intro3", "Follow the 3 steps below.") : t("intro4", "Follow the 4 steps below.");
       $("panelAba").hidden = isCard;
       $("panelCard").hidden = !isCard;
       $("finePrint").hidden = isCard;
       $("addressNote").textContent = code === "KH"
-        ? "Please include street, area and city in Cambodia."
-        : "Please include street, area, city and state/province.";
-      $("address").placeholder = code === "KH" ? "Enter your address in Cambodia" : "Enter your delivery address";
+        ? t("addrKH", "Please include street, area and city in Cambodia.")
+        : t("addrX", "Please include street, area, city and state/province.");
+      $("address").placeholder = t("addrP", code === "KH" ? "Enter your address in Cambodia" : "Enter your delivery address");
       statusEl.textContent = "";
       renderShippingNote();
       if (isCard && !quote && !quoteLoading) loadQuote();
@@ -844,7 +913,7 @@
       const shipping = shippingFee();
       qtyEl.textContent = quantity;
       subtotalEl.textContent = money(subtotal);
-      shippingEl.textContent = shipping === 0 ? "FREE" : money(shipping);
+      shippingEl.textContent = shipping === 0 ? t("free", "FREE") : money(shipping);
       totalEl.textContent = money(subtotal + shipping);
       renderCard();
     }
@@ -915,9 +984,9 @@
     }
 
     const BASE_FIELDS = [
-      { id: "name", errId: "err-name", test: (v) => v.length > 0, msg: "Please enter your full name." },
-      { id: "phone", errId: "err-phone", test: (v) => v.length > 0, msg: "Please enter your phone number." },
-      { id: "address", errId: "err-address", test: (v) => v.length > 0, msg: "Please enter your delivery address." }
+      { id: "name", errId: "err-name", test: (v) => v.length > 0, get msg(){ return t("eName", "Please enter your full name."); } },
+      { id: "phone", errId: "err-phone", test: (v) => v.length > 0, get msg(){ return t("ePhone", "Please enter your phone number."); } },
+      { id: "address", errId: "err-address", test: (v) => v.length > 0, get msg(){ return t("eAddr", "Please enter your delivery address."); } }
     ];
 
     function failValidation(res){
@@ -934,7 +1003,7 @@
     $("telegramButton").addEventListener("click", () => {
       const res = validate([
         ...BASE_FIELDS,
-        { id: "account4", errId: "err-account4", test: (v) => /^\d{4}$/.test(v), msg: "Please enter the last 4 digits of your bank account (exactly 4 numbers)." }
+        { id: "account4", errId: "err-account4", test: (v) => /^\d{4}$/.test(v), get msg(){ return t("eL4", "Please enter the last 4 digits of your bank account (exactly 4 numbers)."); } }
       ]);
       if (res.first) return failValidation(res);
 
@@ -956,9 +1025,9 @@
       if (!quote) { statusEl.textContent = ""; return loadQuote(); }
 
       const list = [...BASE_FIELDS,
-        { id: "postal", errId: "err-postal", test: (v) => v.length > 0, msg: "Please enter your postal code." }];
+        { id: "postal", errId: "err-postal", test: (v) => v.length > 0, get msg(){ return t("ePostal", "Please enter your postal code."); } }];
       if (countryEl.value === "OTHER") {
-        list.push({ id: "otherCountry", errId: "err-otherCountry", test: (v) => v.length > 0, msg: "Please enter your country." });
+        list.push({ id: "otherCountry", errId: "err-otherCountry", test: (v) => v.length > 0, get msg(){ return t("eOc", "Please enter your country."); } });
       }
       const res = validate(list);
       if (res.first) return failValidation(res);
@@ -1026,7 +1095,12 @@
       history.replaceState(null, "", location.pathname);
     })();
 
-    renderCountry();
+    document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+      lang = b.dataset.lang;
+      try { localStorage.setItem("ls-lang", lang); } catch (e) {}
+      applyLang();
+    }));
+    applyLang();
   </script>
 
 </body>
